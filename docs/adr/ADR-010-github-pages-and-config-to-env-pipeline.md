@@ -10,8 +10,8 @@
 ## 1. Bối Cảnh (Context)
 
 1. **Triển khai lên GitHub Pages:**
-   - Ứng dụng SPA & PWA được deploy lên **GitHub Pages** tại địa chỉ `https://sakutara.github.io/lac-thai/` thông qua GitHub Actions (`.github/workflows/deploy.yml`).
-   - Do chạy dưới subpath `/lac-thai/`, SPA Router, PWA Manifest (`start_url`, `scope`), và toàn bộ tài nguyên ảnh tĩnh cần tự động thích ứng với `import.meta.env.BASE_URL` đồng thời hỗ trợ SPA fallback qua `dist/404.html`.
+   - Ứng dụng SPA & PWA được deploy lên **GitHub Pages** tại custom domain `https://bythelostart.lacthai.vn/` (build với `--base=/`, `public/CNAME` giữ domain khi deploy) thông qua GitHub Actions (`.github/workflows/deploy.yml`).
+   - Do chạy ở root của custom domain, SPA Router, PWA Manifest (`start_url`, `scope`), và toàn bộ tài nguyên ảnh tĩnh cần tự động thích ứng với `import.meta.env.BASE_URL` đồng thời hỗ trợ SPA fallback qua `dist/404.html`.
 2. **Quản lý cấu hình Email & Google Sheet đặt bàn dễ theo dõi:**
    - Người vận hành muốn lưu trữ toàn bộ cấu hình kênh nhận đặt bàn (Google Sheet Webhook + Danh sách Email nhận thông báo) trong file JSON/Markdown (`config/reservation-channels.json` và `docs/RESERVATION-CHANNELS.md`) để dễ theo dõi và kiểm soát lịch sử trên Git.
    - Khi build/deploy, hệ thống mới chuyển nội dung cấu hình đó ra file `.env` và ứng dụng đọc từ các biến môi trường `import.meta.env.VITE_RESERVATION_*` trong `.env`.
