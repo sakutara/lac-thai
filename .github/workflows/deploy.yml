@@ -40,7 +40,7 @@ jobs:
       - name: Typecheck & Build Production SPA & PWA for GitHub Pages
         run: |
           npx tsc -b --force
-          npx vite build --base=/lac-thai/
+          npx vite build --base=/
           cp dist/index.html dist/404.html
 
       - name: Setup GitHub Pages
